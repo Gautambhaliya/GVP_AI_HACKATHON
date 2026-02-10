@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+    <!-- Application Name -->
+    <display-name>Student Management System</display-name>
+    
+    <!-- Session Configuration -->
+    <session-config>
+        <tracking-mode>COOKIE</tracking-mode>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>
+        </cookie-config>
+        <timeout>30</timeout>
+    </session-config>
+
+    <!-- Servlet Mapping for Login API -->
+    <servlet>
+        <servlet-name>LoginApiServlet</servlet-name>
+        <servlet-class>com.attendance.servlet.LoginApiServlet</servlet-class>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>LoginApiServlet</servlet-name>
+        <url-pattern>/LoginApiServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet Mapping for Student API -->
+    <servlet>
+        <servlet-name>StudentApiServlet</servlet-name>
+        <servlet-class>com.attendance.servlet.StudentApiServlet</servlet-class>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>StudentApiServlet</servlet-name>
+        <url-pattern>/StudentApiServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet Mapping for Teacher API -->
+    <servlet>
+        <servlet-name>TeacherApiServlet</servlet-name>
+        <servlet-class>com.attendance.servlet.TeacherApiServlet</servlet-class>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>TeacherApiServlet</servlet-name>
+        <url-pattern>/TeacherApiServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet Mapping for Admin API -->
+    <servlet>
+        <servlet-name>AdminApiServlet</servlet-name>
+        <servlet-class>com.attendance.servlet.AdminApiServlet</servlet-class>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>AdminApiServlet</servlet-name>
+        <url-pattern>/AdminApiServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- Welcome Files -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+        <welcome-file>login.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- Error Pages -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/index.html</location>
+    </error-page>
+
+    <!-- MIME Types -->
+    <mime-mapping>
+        <extension>json</extension>
+        <mime-type>application/json</mime-type>
+    </mime-mapping>
+
+</web-app>

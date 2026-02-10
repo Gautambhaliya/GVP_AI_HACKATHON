@@ -1,0 +1,235 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║          MYSQL DATABASE SETUP - MANUAL CONFIGURATION GUIDE              ║
+║          Student Management System - Java JDBC Connection               ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+## CURRENT STATUS
+═════════════════════════════════════════════════════════════════════════
+
+✓ Java source files created and compiled successfully
+✓ DBConnection.java configured for MySQL connection
+✓ DatabaseSetup.java utility created to initialize database
+✗ MySQL JDBC Driver not yet available (must be downloaded manually)
+
+## WHAT YOU NEED TO DO NOW
+═════════════════════════════════════════════════════════════════════════
+
+### STEP 1: Download MySQL JDBC Driver
+┌─────────────────────────────────────────────────────────────────────┐
+│ File Required: mysql-connector-java-8.0.33.jar                       │
+│ File Size: ~2.5 MB                                                   │
+│ Destination: C:\tomcat9\webapps\Student_management\WebContent\WEB-INF\lib\ │
+└─────────────────────────────────────────────────────────────────────┘
+
+Download Options:
+
+Option A: MySQL Official Source (Recommended)
+   1. Go to: https://dev.mysql.com/downloads/connector/j/
+   2. Look for "mysql-connector-java-8.0.33"
+   3. Select "Platform Independent" version
+   4. Download the ZIP file
+   5. Extract and copy mysql-connector-java-8.0.33.jar to:
+      C:\tomcat9\webapps\Student_management\WebContent\WEB-INF\lib\
+
+Option B: Maven Central Repository (Alternative)
+   - URL: https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.jar
+   - Download directly and save to WebContent\WEB-INF\lib\
+
+Option C: Using PowerShell (Advanced)
+   $url = 'https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.jar'
+   $dest = 'C:\tomcat9\webapps\Student_management\WebContent\WEB-INF\lib\mysql-connector-java-8.0.33.jar'
+   (New-Object System.Net.WebClient).DownloadFile($url, $dest)
+
+### STEP 2: Verify MySQL Installation
+═════════════════════════════════════════════════════════════════════════
+
+Ensure MySQL is installed and running on your system:
+
+Check MySQL Version:
+   mysql --version
+
+Start MySQL (Windows):
+   - Manual: Start → Services → MySQL80 (or MySQL80)
+   - Command: net start mysql80
+
+Test MySQL Connection:
+   mysql -u root -p
+   (Press Enter if no password, or enter your MySQL root password)
+
+If connected successfully, you should see:
+   mysql>
+
+Exit with: exit
+
+
+### STEP 3: Once Driver is Downloaded - Run Setup
+═════════════════════════════════════════════════════════════════════════
+
+After placing mysql-connector-java-8.0.33.jar in WebContent\WEB-INF\lib\:
+
+Open Command Prompt or PowerShell in: C:\tomcat9\webapps\Student_management\
+
+Run:
+   java -cp "build\classes;WebContent\WEB-INF\lib\mysql-connector-java-8.0.33.jar" com.attendance.util.DatabaseSetup
+
+Expected Output:
+   ╔════════════════════════════════════════════════════════════════╗
+   ║   Student Management System - Database Setup & Initialization  ║
+   ╚════════════════════════════════════════════════════════════════╝
+   
+   [STEP 1] Loading MySQL JDBC Driver...
+   ✓ MySQL JDBC Driver loaded successfully
+   
+   [STEP 2] Connecting to MySQL Server...
+   ✓ Connected to MySQL Server (localhost:3306)
+   
+   [STEP 3] Reading and Executing Database Schema...
+   ✓ Schema executed successfully
+   
+   [STEP 4] Verifying Database and Tables...
+   ✓ Database verification completed
+   
+   [STEP 5] Verifying Sample Data...
+   ✓ Sample data verification completed
+
+
+### STEP 4: Default Database Credentials
+═════════════════════════════════════════════════════════════════════════
+
+Database: attendance_db
+Host: localhost
+Port: 3306
+User: root
+Password: (empty by default)
+
+If MySQL root has a password:
+   Edit: src\main\java\com\attendance\util\DBConnection.java
+   Line 10: Change MYSQL_PASSWORD = ""; to MYSQL_PASSWORD = "yourpassword";
+   
+Then recompile with: compile.bat
+
+
+### STEP 5: Verify Database Creation
+═════════════════════════════════════════════════════════════════════════
+
+After successful setup, verify:
+
+Option A: Using MySQL Command Line
+   mysql -u root -p
+   SHOW DATABASES;
+   USE attendance_db;
+   SHOW TABLES;
+   
+Expected tables:
+   - users (11 records: 1 admin + 10 students + 3 teachers)
+   - batches (1 batch: BCA-SEM-3-A)
+   - students (10 students)
+   - courses (will be empty - ready for data)
+   - attendance (will be empty - ready for data)
+   - marks (will be empty - ready for data)
+   - performance_summary (will be empty - ready for data)
+
+Option B: Using Java Test Utility
+   java -cp "build\classes;WebContent\WEB-INF\lib\mysql-connector-java-8.0.33.jar" com.attendance.util.DBConnectionTest
+
+
+### FILES INVOLVED
+═════════════════════════════════════════════════════════════════════════
+
+Configuration:
+   ✓ src\main\java\com\attendance\util\DBConnection.java
+   ✓ src\main\java\com\attendance\util\DatabaseSetup.java
+   ✓ src\main\java\com\attendance\util\DBConnectionTest.java
+
+Database:
+   ✓ database\schema.sql (will be executed by DatabaseSetup)
+
+Build:
+   ✓ compile.bat
+   ✓ build\classes\ (compiled Java files)
+
+Library (TO BE POPULATED):
+   → WebContent\WEB-INF\lib\mysql-connector-java-8.0.33.jar
+
+
+### TROUBLESHOOTING
+═════════════════════════════════════════════════════════════════════════
+
+ERROR: "MySQL JDBC Driver not found"
+   Solution: Ensure mysql-connector-java-8.0.33.jar is in:
+             C:\tomcat9\webapps\Student_management\WebContent\WEB-INF\lib\
+
+ERROR: "Access denied for user 'root'"
+   Solution A: If MySQL has no password set:
+               - Ensure you're pressing Enter (not entering a passwordwhen prompted)
+               - MySQL root typically has no password by default
+   
+   Solution B: If MySQL root has a password:
+               - Edit DBConnection.java line 10
+               - Update: DB_PASSWORD = "your_mysql_password"
+               - Recompile: compile.bat
+
+ERROR: "Unknown database 'attendance_db'"
+   Solution: Run DatabaseSetup utility to create the database:
+             java -cp "build\classes;WebContent\WEB-INF\lib\mysql-connector-java-8.0.33.jar" com.attendance.util.DatabaseSetup
+
+ERROR: "Connection refused"
+   Solution: MySQL server is not running
+             Start MySQL:
+               Windows Services → Find MySQL80 → Right-click → Start
+               OR Command: net start mysql80
+
+
+### QUICK CHECKLIST
+═════════════════════════════════════════════════════════════════════════
+
+Setup Progress:
+   ✓ Java source files compiled
+   ✓ DBConnection.java created and configured
+   ✓ DatabaseSetup utility created
+   ✓ compile.bat updated with MySQL classpath
+   ✓ WebContent\WEB-INF\lib\ directory created
+   
+   ⧗ MySQL JDBC driver downloaded and placed in WebContent\WEB-INF\lib\
+   ⧗ MySQL running and accessible
+   ⧗ DatabaseSetup utility executed
+   ⧗ attendance_db database created with all tables and sample data
+   ⧗ Application deployed to Tomcat
+   ⧗ http://localhost:8080/Student_management/ accessible
+
+
+### DEFAULT LOGIN CREDENTIALS
+═════════════════════════════════════════════════════════════════════════
+
+Admin Account:
+   Email: admin@studentmgmt.com
+   Password: admin123
+   Role: Admin
+
+Sample Student Accounts:
+   Email: rahul@student.com (Password: 123)
+   Email: amit@student.com (Password: 123)
+   ... (10 students total)
+
+Sample Teacher Accounts:
+   Email: teacher1@college.com (Password: 123)
+   Email: teacher2@college.com (Password: 123)
+   Email: teacher3@college.com (Password: 123)
+
+
+### NEXT STEPS
+═════════════════════════════════════════════════════════════════════════
+
+1. Download MySQL JDBC Driver (mysql-connector-java-8.0.33.jar)
+2. Place it in: WebContent\WEB-INF\lib\
+3. Run DatabaseSetup utility (as shown in STEP 3)
+4. Deploy to Tomcat
+5. Access application at: http://localhost:8080/Student_management/
+
+Once completed, all database connectivity will be working!
+
+
+═════════════════════════════════════════════════════════════════════════
+For automated setup after downloading the JAR, use:
+   setup_mysql.bat
+═════════════════════════════════════════════════════════════════════════

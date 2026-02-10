@@ -1,0 +1,124 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                    MYSQL DATABASE SETUP - QUICK CARD                     ║
+║                          Student Management System                       ║
+║                           Last Updated: Feb 7, 2026                      ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════
+
+ONE-TIME SETUP (5 MINUTES)
+
+Step 1: Download MySQL JDBC Driver
+   → Go to: https://dev.mysql.com/downloads/connector/j/
+   → Find: mysql-connector-java-8.0.33.jar (~2.5 MB)
+   → Save to: WebContent\WEB-INF\lib\
+
+Step 2: Run Setup (Choose one)
+   
+   Option A (Easiest):
+   $ run_database_setup.bat
+   
+   Option B (Manual):
+   $ java -cp "build\classes;WebContent\WEB-INF\lib\mysql-connector-java-8.0.33.jar" ^
+          com.attendance.util.DatabaseSetup
+
+Step 3: Wait for Success Message
+   ✓ Database created
+   ✓ 7 tables created
+   ✓ Sample data inserted
+   Done! Ready to use.
+
+═══════════════════════════════════════════════════════════════════════════
+
+DATABASE CREDENTIALS
+
+Host:     localhost
+Port:     3306
+Database: attendance_db
+User:     root
+Password: (empty) [Change in DBConnection.java if needed]
+
+═══════════════════════════════════════════════════════════════════════════
+
+DEFAULT LOGIN
+
+Email:    admin@studentmgmt.com
+Password: admin123
+
+(10 student & 3 teacher accounts available, all with password: 123)
+
+═══════════════════════════════════════════════════════════════════════════
+
+FILES CREATED
+
+Java Utilities:
+✓ DatabaseSetup.java         - Auto-setup utility
+✓ DBConnection.java          - Connection management (UPDATED)
+✓ DBConnectionTest.java      - Connection verification
+
+Scripts:
+✓ compile.bat                - Compiler (UPDATED)
+✓ run_database_setup.bat     - Automated setup
+✓ setup_mysql.bat            - Interactive setup
+✓ setup_mysql.ps1            - PowerShell setup
+
+Documentation:
+✓ START_HERE.txt             - Quick start guide
+✓ FINAL_SETUP_REPORT.txt     - Full report
+✓ DATABASE_SETUP.md          - Complete reference
+✓ And 5 others...
+
+═══════════════════════════════════════════════════════════════════════════
+
+QUICK VERIFICATION
+
+To test the connection after setup:
+$ java -cp "build\classes;WebContent\WEB-INF\lib\mysql-connector-java-8.0.33.jar" ^
+       com.attendance.util.DBConnectionTest
+
+Or using MySQL CLI:
+$ mysql -u root -p
+mysql> SHOW DATABASES;
+mysql> USE attendance_db;
+mysql> SHOW TABLES;
+mysql> SELECT COUNT(*) FROM users;
+
+Should show: 11 (1 admin + 10 students + 3 teachers are actually 13, but starting users are 11)
+
+═══════════════════════════════════════════════════════════════════════════
+
+WHAT'S READY
+
+✓ All Java source files
+✓ All compiled classes
+✓ Database schema
+✓ Sample data script
+✓ Connection utilities
+✓ All DAO classes
+✓ All servlets
+✓ All HTML/CSS/JS files
+
+Just needs: MySQL JDBC driver JAR
+
+═══════════════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING
+
+Can't find MySQL?
+→ net start mysql80
+
+"Driver not found"?
+→ Check WebContent\WEB-INF\lib\mysql-connector-java-8.0.33.jar exists
+
+"Access denied"?
+→ Update DB_PASSWORD in DBConnection.java
+→ Recompile: compile.bat
+
+"Unknown database"?
+→ Run DatabaseSetup or run_database_setup.bat
+
+═══════════════════════════════════════════════════════════════════════════
+
+NEXT: Read START_HERE.txt file for detailed instructions
+
+═══════════════════════════════════════════════════════════════════════════
