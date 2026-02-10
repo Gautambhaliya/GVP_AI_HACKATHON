@@ -98,3 +98,40 @@ CREATE INDEX idx_attendance_student ON attendance(student_id);
 CREATE INDEX idx_attendance_course ON attendance(course_id);
 CREATE INDEX idx_marks_student ON marks(student_id);
 CREATE INDEX idx_marks_course ON marks(course_id);
+
+
+INSERT INTO batches (batch_name, semester, created_by)
+VALUES ('BCA-SEM-3-A', 3, 1);
+
+
+INSERT INTO users (email, password, name, role, status) VALUES
+('rahul@student.com', '123', 'Rahul Patel', 'student', 'active'),
+('amit@student.com', '123', 'Amit Shah', 'student', 'active'),
+('rohit@student.com', '123', 'Rohit Mehta', 'student', 'active'),
+('sachin@student.com', '123', 'Sachin Verma', 'student', 'active'),
+('kevin@student.com', '123', 'Kevin Desai', 'student', 'active'),
+('neha@student.com', '123', 'Neha Joshi', 'student', 'active'),
+('pooja@student.com', '123', 'Pooja Trivedi', 'student', 'active'),
+('ankit@student.com', '123', 'Ankit Rathod', 'student', 'active'),
+('jay@student.com', '123', 'Jay Pandya', 'student', 'active'),
+('milan@student.com', '123', 'Milan Chauhan', 'student', 'active');
+
+INSERT INTO students
+(user_id, roll_no, name, email, batch_id, phone)
+VALUES
+(2, 'R001', 'Rahul Patel', 'rahul@student.com', 1, '9990000001'),
+(3, 'R002', 'Amit Shah', 'amit@student.com', 1, '9990000002'),
+(4, 'R003', 'Rohit Mehta', 'rohit@student.com', 1, '9990000003'),
+(5, 'R004', 'Sachin Verma', 'sachin@student.com', 1, '9990000004'),
+(6, 'R005', 'Kevin Desai', 'kevin@student.com', 1, '9990000005'),
+(7, 'R006', 'Neha Joshi', 'neha@student.com', 1, '9990000006'),
+(8, 'R007', 'Pooja Trivedi', 'pooja@student.com', 1, '9990000007'),
+(9, 'R008', 'Ankit Rathod', 'ankit@student.com', 1, '9990000008'),
+(10,'R009', 'Jay Pandya', 'jay@student.com', 1, '9990000009'),
+(11,'R010', 'Milan Chauhan', 'milan@student.com', 1, '9990000010');
+
+
+INSERT INTO users (email, password, name, role, status) VALUES
+('teacher1@college.com', '123', 'Ramesh Patel', 'teacher', 'active'),
+('teacher2@college.com', '123', 'Suresh Shah', 'teacher', 'active'),
+('teacher3@college.com', '123', 'Mahesh Mehta', 'teacher', 'active');
